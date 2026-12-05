@@ -42,6 +42,7 @@
           font-size:12.5px; line-height:1.55; margin-top:16px; }
   .note b { color:var(--fg); }
   .foot { text-align:center; padding:26px 22px 34px; }
+  .hide { display:none; }
   #build { font-size:15px; color:var(--muted); text-decoration:none;
            border:1px solid var(--panel_3); border-radius:999px; padding:6px 14px; display:inline-block; }
 </style>
@@ -61,6 +62,21 @@
 <div class="sub">Tap a name. Messages opens with the words already in it. Add the
 picture if you want it, then send.</div>
 
+<div id="gate" class="card">
+  <div style="font-size:14px;margin-bottom:10px">Numbers live on this page, so it
+  asks for the code.</div>
+  <div class="tools" style="margin-top:0">
+    <input id="code" type="text" inputmode="numeric" autocomplete="off"
+           placeholder="code" aria-label="code"
+           style="font:inherit;font-size:15px;padding:8px 12px;border-radius:999px;
+                  border:1px solid var(--panel_3);background:var(--panel_2);
+                  color:var(--fg);width:110px">
+    <button class="t" id="go">Open</button>
+  </div>
+  <div id="nope" style="color:var(--warn);font-size:13px;margin-top:8px"></div>
+</div>
+
+<div id="locked" hidden>
 <div class="label">The message · each one gets their own name</div>
 <div class="card">
   <div class="msg" id="msg"></div>
@@ -90,11 +106,40 @@ picture if you want it, then send.</div>
   and I will put it in the sheet.
 </div>
 
+</div>
+
 <div class="foot">
-  <a id="build" href="https://claude.ai/cowork/cse_01P4sM9objEudusztebJAfcu">2 · name_first</a>
+  <a id="build" href="https://claude.ai/cowork/cse_01P4sM9objEudusztebJAfcu">3 · code_gate</a>
 </div>
 
 <script>
+// code_gate — 8764 keeps a passer-by out of a page with phone numbers on it.
+// It is a latch, not a lock: the code sits in this file, so anyone who opens
+// the source can read it. It is here to stop the wrong person wandering in.
+(function () {
+  var KEY = 'vampjam_sms_ok';
+  function open_it() {
+    document.getElementById('gate').classList.add('hide');
+    document.getElementById('locked').hidden = false;
+  }
+  var ok = false;
+  try { ok = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (ok) open_it();
+  function tryit() {
+    var v = (document.getElementById('code').value || '').trim();
+    if (v === '8764') {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      open_it();
+    } else {
+      document.getElementById('nope').textContent = 'Not that one.';
+    }
+  }
+  document.getElementById('go').addEventListener('click', tryit);
+  document.getElementById('code').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') tryit();
+  });
+})();
+
 (function () {
   // name_first — his words, with the person's first name on the front. Each
   // row builds its own copy, so nobody gets somebody else's name.
