@@ -61,7 +61,7 @@
 <div class="sub">Tap a name. Messages opens with the words already in it. Add the
 picture if you want it, then send.</div>
 
-<div class="label">The message</div>
+<div class="label">The message · each one gets their own name</div>
 <div class="card">
   <div class="msg" id="msg"></div>
   <img class="pic" id="pic" src="jam_2027_01_09.png" alt="Acoustic Vamp Jam, Saturday Jan 9 at 3:00, Bazaar Cafe">
@@ -91,41 +91,45 @@ picture if you want it, then send.</div>
 </div>
 
 <div class="foot">
-  <a id="build" href="https://claude.ai/cowork/cse_01P4sM9objEudusztebJAfcu">1 · sms_run</a>
+  <a id="build" href="https://claude.ai/cowork/cse_01P4sM9objEudusztebJAfcu">2 · name_first</a>
 </div>
 
 <script>
 (function () {
-  var TEXT = "Vamp jam at Bazaar Cafe — Saturday, Jan 9, 3:00 to 6:30, "
-           + "5927 California St., SF.\n\nSomeone starts a groove, and we take off "
-           + "from there — no covers, no originals; bring your instrument.\n\n"
-           + "Let me know if you can come.\n\nPaul";
+  // name_first — his words, with the person's first name on the front. Each
+  // row builds its own copy, so nobody gets somebody else's name.
+  function text_for(first) {
+    return first + ", bring in the new year with an afternoon groove.\n"
+      + "Vamp jam at Bazaar Cafe — Saturday, Jan 9, 3:00 to 6:30, 5927 California St., SF.\n"
+      + "Bring an instrument and a friend. Let me know so I can hold the physical space.\n"
+      + "Paul";
+  }
 
   var ONLY = [
-    ["Aaron", "drummer", "650-648-3652"],
-    ["Barbara @ Bazaar", "", "415-505-6348"],
-    ["Dan D", "all", "484-695-2390"],
-    ["Dave", "keys", "650-868-2278"],
-    ["Gary @ Bazaar", "guitar", "312-203-5944"],
-    ["Gina", "", "415-613-3374"],
-    ["John Soundunion", "bass", "408-348-1257"],
-    ["Jon", "guitar", "312-310-7109"],
-    ["Jordan", "guitar", "650-868-1322"],
-    ["Josh", "", "703-675-1627"],
-    ["Maricio", "piano", "424-527-5712"],
-    ["Sheldon", "singer, guitar", "650-996-9821"],
-    ["Steve", "guitar", "408-421-0785"],
-    ["Steven", "", "201-315-2889"],
-    ["Zoo", "", "415-812-6203"]
+    ["Aaron", "drummer", "650-648-3652", "Aaron"],
+    ["Barbara @ Bazaar", "", "415-505-6348", "Barbara"],
+    ["Dan D", "all", "484-695-2390", "Dan"],
+    ["Dave", "keys", "650-868-2278", "Dave"],
+    ["Gary @ Bazaar", "guitar", "312-203-5944", "Gary"],
+    ["Gina", "", "415-613-3374", "Gina"],
+    ["John Soundunion", "bass", "408-348-1257", "John"],
+    ["Jon", "guitar", "312-310-7109", "Jon"],
+    ["Jordan", "guitar", "650-868-1322", "Jordan"],
+    ["Josh", "", "703-675-1627", "Josh"],
+    ["Maricio", "piano", "424-527-5712", "Maricio"],
+    ["Sheldon", "singer, guitar", "650-996-9821", "Sheldon"],
+    ["Steve", "guitar", "408-421-0785", "Steve"],
+    ["Steven", "", "201-315-2889", "Steven"],
+    ["Zoo", "", "415-812-6203", "Zoo"]
   ];
   var ALSO = [
-    ["Gregg Zehr", "guitar", "408-621-7020"],
-    ["Johnathan Mayer", "drummer", "415-420-3219"],
-    ["Kirsh", "", "415-846-8590"],
-    ["Marty Izenson", "sax", "650-823-6016"],
-    ["Noah", "guitar", "512-619-5270"],
-    ["Pat", "guitar", "650-839-3641"],
-    ["Roy Shashua", "guitar", "650-447-4560"]
+    ["Gregg Zehr", "guitar", "408-621-7020", "Gregg"],
+    ["Johnathan Mayer", "drummer", "415-420-3219", "Johnathan"],
+    ["Kirsh", "", "415-846-8590", "Kirsh"],
+    ["Marty Izenson", "sax", "650-823-6016", "Marty"],
+    ["Noah", "guitar", "512-619-5270", "Noah"],
+    ["Pat", "guitar", "650-839-3641", "Pat"],
+    ["Roy Shashua", "guitar", "650-447-4560", "Roy"]
   ];
 
   var el = function (id) { return document.getElementById(id); };
@@ -136,7 +140,7 @@ picture if you want it, then send.</div>
   function dial(p) { var d = p.replace(/[^0-9]/g, ''); return (d.length === 10 ? '+1' : '+') + d; }
   function hit(b) { b.classList.add('hit'); setTimeout(function () { b.classList.remove('hit'); }, 1200); }
 
-  el('msg').textContent = TEXT;
+  el('msg').textContent = text_for('Aaron');
 
   function sent_read() {
     try { return JSON.parse(localStorage.getItem('vampjam_sms_sent') || '{}') || {}; }
@@ -147,7 +151,7 @@ picture if you want it, then send.</div>
   function rows(box, list) {
     var sent = sent_read();
     box.innerHTML = list.map(function (p) {
-      var href = 'sms:' + dial(p[2]) + '&body=' + encodeURIComponent(TEXT);
+      var href = 'sms:' + dial(p[2]) + '&body=' + encodeURIComponent(text_for(p[3]));
       return '<div class="who' + (sent[p[0]] ? ' done' : '') + '" data-nm="' + esc(p[0]) + '">'
         + '<input type="checkbox"' + (sent[p[0]] ? ' checked' : '') + ' aria-label="texted">'
         + '<span class="nm">' + esc(p[0])
@@ -172,7 +176,7 @@ picture if you want it, then send.</div>
   rows(el('sms_also'), ALSO);
 
   el('copy_msg').addEventListener('click', function () {
-    try { navigator.clipboard.writeText(TEXT); } catch (e) {}
+    try { navigator.clipboard.writeText(text_for('Aaron')); } catch (e) {}
     hit(this);
   });
   // the promise form, because Safari will not wait for a fetch otherwise
