@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>vampsf — text the jam</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=27">
+<script src="theme.js?v=2"></script>
+<script src="sessions.js?v=132"></script>
+<script src="drawer.js?v=193"></script>
+<style>
+  /* sms_run — one row per person, one tap each. The row hands Messages the
+     whole text; he reads it, adds the picture if he wants it, and sends. */
+  body { min-height: 100dvh; }
+  .back { display:inline-block; color:var(--accent_2); text-decoration:none; font-size:13px; margin:8px 0 4px; }
+  h1 { font-size:20px; margin:14px 0 4px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:16px; line-height:1.5; }
+  .label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px;
+           color:var(--muted); padding:20px 0 8px; }
+  .card { background:var(--panel); border:1px solid var(--panel_3); border-radius:12px;
+          padding:12px 14px; margin-bottom:12px; }
+  .msg { font-size:14px; line-height:1.55; color:var(--fg); white-space:pre-wrap; }
+  .pic { width:100%; max-width:230px; display:block; margin:10px auto 2px; border-radius:6px; }
+  .tools { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  button.t, a.t { background:var(--panel_2); color:var(--fg); border:1px solid var(--panel_3);
+                  border-radius:999px; padding:8px 14px; font-size:13.5px; cursor:pointer;
+                  text-decoration:none; display:inline-block; font-family:inherit; }
+  button.t.hit { background:var(--accent); color:var(--on_accent); border-color:var(--accent); }
+  .who { display:flex; align-items:center; gap:10px; border-top:1px solid var(--panel_3); padding:4px 0; }
+  .who:first-child { border-top:0; }
+  .who .nm { flex:1; font-size:15.5px; }
+  .who .nm span { display:block; font-size:12px; color:var(--muted); margin-top:1px; }
+  .who a.go { background:var(--accent); color:var(--on_accent); border-radius:999px;
+              padding:9px 16px; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; }
+  .who.done { opacity:0.45; }
+  .who input { width:20px; height:20px; accent-color:var(--accent); }
+  .note { background:var(--panel_2); border-radius:10px; padding:11px 14px; color:var(--muted);
+          font-size:12.5px; line-height:1.55; margin-top:16px; }
+  .note b { color:var(--fg); }
+  .foot { text-align:center; padding:26px 22px 34px; }
+  #build { font-size:15px; color:var(--muted); text-decoration:none;
+           border:1px solid var(--panel_3); border-radius:999px; padding:6px 14px; display:inline-block; }
+</style>
+</head>
+<body>
+
+<div class="session_drawer" id="session_drawer"><div class="jam_menu"></div></div>
+
+<header class="brand" style="position:relative;">
+<button class="nav_cass" id="page_sessions" aria-label="Sessions" title="Sessions"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><circle cx="8" cy="12" r="2.2"/><circle cx="16" cy="12" r="2.2"/><path d="M10.2 12h3.6"/><path d="M7 18.5l1.6-2.5h6.8l1.6 2.5"/></svg></button>
+<button class="nav_share" id="page_share" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V4"/><path d="M8.5 7.3L12 3.8l3.5 3.5"/><path d="M6.6 11H6a1.6 1.6 0 0 0-1.6 1.6v5.8A1.6 1.6 0 0 0 6 20h12a1.6 1.6 0 0 0 1.6-1.6v-5.8A1.6 1.6 0 0 0 18 11h-.6"/></svg></button>
+  <div class="wordmark">vamp<span class="wordmark_sf">SF</span></div>
+</header>
+
+<a class="back" href="admin.html">&larr; Admin</a>
+<h1>Text the jam</h1>
+<div class="sub">Tap a name. Messages opens with the words already in it. Add the
+picture if you want it, then send.</div>
+
+<div class="label">The message</div>
+<div class="card">
+  <div class="msg" id="msg"></div>
+  <img class="pic" id="pic" src="jam_2027_01_09.png" alt="Acoustic Vamp Jam, Saturday Jan 9 at 3:00, Bazaar Cafe">
+  <div class="tools">
+    <button class="t" id="copy_pic">Copy the picture</button>
+    <button class="t" id="copy_msg">Copy the words</button>
+  </div>
+</div>
+<div class="note">
+  <b>The picture does not travel in the link</b>, so Messages opens with the
+  words only. Copy the picture first, then paste it in before you send — or
+  long-press it above and copy from there.
+</div>
+
+<div class="label">Not emailed — these are the texts</div>
+<div class="card" id="sms_only"></div>
+
+<div class="label">Already emailed, but you have a number</div>
+<div class="card" id="sms_also"></div>
+
+<div class="tools" style="padding:0 0 10px">
+  <button class="t" id="copy_done">Copy who I texted</button>
+</div>
+<div class="note">
+  Tick each one as you go. Then <b>Copy who I texted</b> and paste it to me,
+  and I will put it in the sheet.
+</div>
+
+<div class="foot">
+  <a id="build" href="https://claude.ai/cowork/cse_01P4sM9objEudusztebJAfcu">1 · sms_run</a>
+</div>
+
+<script>
+(function () {
+  var TEXT = "Vamp jam at Bazaar Cafe — Saturday, Jan 9, 3:00 to 6:30, "
+           + "5927 California St., SF.\n\nSomeone starts a groove, and we take off "
+           + "from there — no covers, no originals; bring your instrument.\n\n"
+           + "Let me know if you can come.\n\nPaul";
+
+  var ONLY = [
+    ["Aaron", "drummer", "650-648-3652"],
+    ["Barbara @ Bazaar", "", "415-505-6348"],
+    ["Dan D", "all", "484-695-2390"],
+    ["Dave", "keys", "650-868-2278"],
+    ["Gary @ Bazaar", "guitar", "312-203-5944"],
+    ["Gina", "", "415-613-3374"],
+    ["John Soundunion", "bass", "408-348-1257"],
+    ["Jon", "guitar", "312-310-7109"],
+    ["Jordan", "guitar", "650-868-1322"],
+    ["Josh", "", "703-675-1627"],
+    ["Maricio", "piano", "424-527-5712"],
+    ["Sheldon", "singer, guitar", "650-996-9821"],
+    ["Steve", "guitar", "408-421-0785"],
+    ["Steven", "", "201-315-2889"],
+    ["Zoo", "", "415-812-6203"]
+  ];
+  var ALSO = [
+    ["Gregg Zehr", "guitar", "408-621-7020"],
+    ["Johnathan Mayer", "drummer", "415-420-3219"],
+    ["Kirsh", "", "415-846-8590"],
+    ["Marty Izenson", "sax", "650-823-6016"],
+    ["Noah", "guitar", "512-619-5270"],
+    ["Pat", "guitar", "650-839-3641"],
+    ["Roy Shashua", "guitar", "650-447-4560"]
+  ];
+
+  var el = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // sms: wants the bare number. A US number with no country code is fine on
+  // his own phone, but +1 is what travels between the Mac and the phone.
+  function dial(p) { var d = p.replace(/[^0-9]/g, ''); return (d.length === 10 ? '+1' : '+') + d; }
+  function hit(b) { b.classList.add('hit'); setTimeout(function () { b.classList.remove('hit'); }, 1200); }
+
+  el('msg').textContent = TEXT;
+
+  function sent_read() {
+    try { return JSON.parse(localStorage.getItem('vampjam_sms_sent') || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function sent_write(o) { try { localStorage.setItem('vampjam_sms_sent', JSON.stringify(o)); } catch (e) {} }
+
+  function rows(box, list) {
+    var sent = sent_read();
+    box.innerHTML = list.map(function (p) {
+      var href = 'sms:' + dial(p[2]) + '&body=' + encodeURIComponent(TEXT);
+      return '<div class="who' + (sent[p[0]] ? ' done' : '') + '" data-nm="' + esc(p[0]) + '">'
+        + '<input type="checkbox"' + (sent[p[0]] ? ' checked' : '') + ' aria-label="texted">'
+        + '<span class="nm">' + esc(p[0])
+        + '<span>' + esc([p[1], p[2]].filter(Boolean).join(' · ')) + '</span></span>'
+        + '<a class="go" href="' + esc(href) + '">Text</a></div>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.who'), function (r) {
+      var cb = r.querySelector('input');
+      cb.addEventListener('change', function () {
+        var o = sent_read();
+        if (cb.checked) o[r.getAttribute('data-nm')] = 1; else delete o[r.getAttribute('data-nm')];
+        sent_write(o);
+        r.classList.toggle('done', cb.checked);
+      });
+      // tapping Text ticks the row, since that is the moment it happened
+      r.querySelector('a.go').addEventListener('click', function () {
+        if (!cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change')); }
+      });
+    });
+  }
+  rows(el('sms_only'), ONLY);
+  rows(el('sms_also'), ALSO);
+
+  el('copy_msg').addEventListener('click', function () {
+    try { navigator.clipboard.writeText(TEXT); } catch (e) {}
+    hit(this);
+  });
+  // the promise form, because Safari will not wait for a fetch otherwise
+  el('copy_pic').addEventListener('click', function () {
+    var b = this;
+    try {
+      navigator.clipboard.write([new ClipboardItem({
+        'image/png': fetch('jam_2027_01_09.png').then(function (r) { return r.blob(); })
+      })]).then(function () { hit(b); }, function () { b.textContent = 'Long-press the picture instead'; });
+    } catch (e) { b.textContent = 'Long-press the picture instead'; }
+  });
+  el('copy_done').addEventListener('click', function () {
+    var o = sent_read(), names = Object.keys(o);
+    var out = names.length ? 'texted: ' + names.join(', ') : 'nobody ticked yet';
+    try { navigator.clipboard.writeText(out); } catch (e) {}
+    hit(this);
+  });
+})();
+
+// self_fresh — reloads when a new build is out.
+(function () {
+  var mine = (document.getElementById('build').textContent || '').trim();
+  function check() {
+    fetch(location.pathname + '?live=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) {
+        var m = /id="build"[^>]*>([^<]*)</.exec(t);
+        if (m && m[1].trim() && m[1].trim() !== mine) location.reload();
+      }).catch(function () {});
+  }
+  setInterval(check, 15000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+})();
+</script>
+</body>
+</html>
