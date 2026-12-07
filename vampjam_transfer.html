@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>vampjam_transfer</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --paper: #fbf8f2; --ink: #23201c; --soft: #6b6560; --line: #e2dcd2;
+    --panel: #ffffff; --ring: #2f6fd0; --ring_soft: #dbe7f8;
+    --mark: #fdf3c8; --ok: #1f7a4d;
+  }
+  * { box-sizing: border-box; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 20px/1.48 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 0 0 80px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+  header { padding: 26px 0 8px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .pill {
+    display: inline-block; font-size: 14px; color: var(--soft);
+    text-decoration: none; border: 1px solid var(--line); border-radius: 999px;
+    padding: 2px 10px; background: var(--panel);
+  }
+  .lede { color: var(--soft); font-size: 17px; margin: 10px 0 0; }
+  .banner {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; margin: 22px 0 8px; font-size: 17px;
+  }
+  .step { margin: 34px 0 0; position: relative; padding-left: 44px; }
+  .step > .ltr {
+    position: absolute; left: 0; top: -2px; width: 30px; text-align: center;
+    font-size: 22px; font-weight: 700; color: var(--ring);
+  }
+  .step > h2 { font-size: 20px; font-weight: 700; margin: 0 0 10px; }
+  ol.rows { list-style: none; margin: 0; padding: 0; }
+  ol.rows > li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 7px 0; border-top: 1px solid var(--line);
+  }
+  ol.rows > li:first-child { border-top: 0; }
+  ol.rows > li > .n { flex: 0 0 22px; color: var(--soft); font-size: 15px; padding-top: 4px; }
+  ol.rows > li > .t { flex: 1 1 auto; }
+  li.see { background: #fdfcf8; }
+  .ico { width: 19px; height: 19px; vertical-align: -3px; margin-right: 5px; flex: 0 0 19px; }
+  b { font-weight: 700; }
+  .pic {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px; margin: 12px 0 4px; max-width: 560px;
+  }
+  .pic svg { display: block; width: 100%; height: auto; }
+  a.lnk { color: var(--ring); }
+  button.cp {
+    font: inherit; font-size: 17px; background: var(--ring_soft); color: #14365f;
+    border: 1px solid #b9cdeb; border-radius: 8px; padding: 3px 11px;
+    cursor: pointer; margin: 0 2px;
+  }
+  button.cp:active { background: #c8dbf4; }
+  button.cp.done { background: #d8f0e2; border-color: #a9d8bf; color: var(--ok); }
+  .big { display: block; width: 100%; font-size: 19px; padding: 12px; margin: 12px 0 0; }
+  .slot {
+    width: 100%; font: inherit; font-size: 17px; padding: 10px 12px; margin: 10px 0 0;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink);
+  }
+  .foot { margin: 48px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line);
+          color: var(--soft); font-size: 16px; }
+  pre.hid { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #16161a; --ink: #ece7df; --soft: #9a948c; --line: #32323a;
+      --panel: #1e1e24; --ring: #7fb0f5; --ring_soft: #22354e; --mark: #3a3520;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>vampjam_transfer</h1>
+  <a class="pill" id="build" href="https://claude.ai/cowork/cse_01P4sM9objEudusztebJAfcu">1 · chat_transfer</a>
+  <p class="lede">Six steps that move vampjam from this thread into a new one called
+  <b>vampjam_5</b>. Do them in order. Nothing here is undone by stopping half way.</p>
+</header>
+
+<div class="banner">
+  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6b6560" stroke-width="1.6">
+    <path d="M1.8 12s3.8-6.4 10.2-6.4S22.2 12 22.2 12s-3.8 6.4-10.2 6.4S1.8 12 1.8 12z"/>
+    <circle cx="12" cy="12" r="2.6"/></svg>
+  <div>There is <b>no claude.ai Project</b> for vampjam, so there is no project to attach.
+  The paste in step C carries the handoff file's path instead.</div>
+</div>
+
+<!-- ============================== A ============================== -->
+<section class="step">
+  <div class="ltr">A</div>
+  <h2>Open a new Cowork task.</h2>
+  <ol class="rows">
+    <li><span class="n">1</span><span class="t">Click <b>Claude</b> in your Dock to bring the desktop app up.</span></li>
+    <li class="see"><span class="n"></span><span class="t">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6b6560" stroke-width="1.6">
+        <path d="M1.8 12s3.8-6.4 10.2-6.4S22.2 12 22.2 12s-3.8 6.4-10.2 6.4S1.8 12 1.8 12z"/>
+        <circle cx="12" cy="12" r="2.6"/></svg>
+      Claude opens, with the sidebar down the left and your chats listed in it.</span></li>
+    <li><span class="n">2</span><span class="t">In the sidebar, click <b>Cowork</b>.</span></li>
+    <li><span class="n">3</span><span class="t">Click <b>New task</b> at the top of the Cowork list.</span></li>
+    <li class="see"><span class="n"></span><span class="t">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6b6560" stroke-width="1.6">
+        <path d="M1.8 12s3.8-6.4 10.2-6.4S22.2 12 22.2 12s-3.8 6.4-10.2 6.4S1.8 12 1.8 12z"/>
+        <circle cx="12" cy="12" r="2.6"/></svg>
+      An empty task opens, with one big box waiting for your first message.</span></li>
+  </ol>
+  <div class="pic">
+    <svg viewBox="0 0 560 300" role="img" aria-label="Claude desktop app with Cowork in the sidebar and a New task button">
+      <rect x="1" y="1" width="558" height="298" rx="12" fill="#ffffff" stroke="#d8d2c8"/>
+      <rect x="1" y="1" width="558" height="34" rx="12" fill="#f3efe8" stroke="#d8d2c8"/>
+      <circle cx="22" cy="18" r="5" fill="#e4b4ab"/><circle cx="40" cy="18" r="5" fill="#e8d5a6"/>
+      <circle cx="58" cy="18" r="5" fill="#b9d9bd"/>
+      <rect x="1" y="35" width="176" height="264" fill="#faf7f1" stroke="#e6e0d6"/>
+      <rect x="18" y="52" width="142" height="30" rx="8" fill="#f0ece4" stroke="#ddd6cb"/>
+      <text x="36" y="72" font-family="sans-serif" font-size="14" fill="#5d5750">+ New chat</text>
+      <rect x="18" y="92" width="142" height="30" rx="8" fill="#e9f0fb" stroke="#bcd0ec"/>
+      <text x="36" y="112" font-family="sans-serif" font-size="14" fill="#1d4a86" font-weight="600">Cowork</text>
+      <rect x="22" y="96" width="134" height="22" rx="7" fill="none" stroke="#2f6fd0" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="36" y="148" font-family="sans-serif" font-size="13" fill="#8e8880">Chats</text>
+      <rect x="18" y="158" width="142" height="12" rx="4" fill="#efeae1"/>
+      <rect x="18" y="178" width="120" height="12" rx="4" fill="#efeae1"/>
+      <rect x="18" y="198" width="132" height="12" rx="4" fill="#efeae1"/>
+      <text x="200" y="68" font-family="sans-serif" font-size="15" fill="#3a352f" font-weight="700">Cowork</text>
+      <rect x="430" y="52" width="110" height="28" rx="8" fill="#2f6fd0"/>
+      <text x="454" y="71" font-family="sans-serif" font-size="13" fill="#ffffff" font-weight="600">New task</text>
+      <rect x="426" y="48" width="118" height="36" rx="11" fill="none" stroke="#2f6fd0" stroke-width="2" stroke-dasharray="5 4"/>
+      <rect x="200" y="104" width="340" height="56" rx="10" fill="#faf7f1" stroke="#e6e0d6"/>
+      <rect x="200" y="172" width="340" height="56" rx="10" fill="#faf7f1" stroke="#e6e0d6"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================== B ============================== -->
+<section class="step">
+  <div class="ltr">B</div>
+  <h2>Give the new task your computer and the two folders it needs.</h2>
+  <ol class="rows">
+    <li><span class="n">1</span><span class="t">At the top right of the new task, click <b>Run this task</b>.</span></li>
+    <li><span class="n">2</span><span class="t">Choose <b>On your computer</b>, or <b>In the cloud</b> and then <b>Link to this computer</b> &mdash; either one works, the folders are what matter.</span></li>
+    <li><span class="n">3</span><span class="t">Click <b>Add folder</b> and pick <b>vampjam</b>.</span></li>
+    <li><span class="n">4</span><span class="t">Click <b>Add folder</b> again and pick <b>repo_public</b>.</span></li>
+    <li class="see"><span class="n"></span><span class="t">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6b6560" stroke-width="1.6">
+        <path d="M1.8 12s3.8-6.4 10.2-6.4S22.2 12 22.2 12s-3.8 6.4-10.2 6.4S1.8 12 1.8 12z"/>
+        <circle cx="12" cy="12" r="2.6"/></svg>
+      Two folder chips sit above the message box: <b>vampjam</b> and <b>repo_public</b>.</span></li>
+    <li><span class="n">5</span><span class="t">If no picker appears, skip this step. The paste tells the new thread to ask for the folders itself.</span></li>
+  </ol>
+  <div class="pic">
+    <svg viewBox="0 0 560 240" role="img" aria-label="New task header with Run this task and two folder chips above the message box">
+      <rect x="1" y="1" width="558" height="238" rx="12" fill="#ffffff" stroke="#d8d2c8"/>
+      <text x="22" y="34" font-family="sans-serif" font-size="15" fill="#3a352f" font-weight="700">New task</text>
+      <rect x="392" y="16" width="148" height="28" rx="8" fill="#f3efe8" stroke="#ddd6cb"/>
+      <text x="406" y="35" font-family="sans-serif" font-size="13" fill="#4a453f">Run this task  ▾</text>
+      <rect x="388" y="12" width="156" height="36" rx="11" fill="none" stroke="#2f6fd0" stroke-width="2" stroke-dasharray="5 4"/>
+      <rect x="22" y="70" width="112" height="26" rx="13" fill="#e9f0fb" stroke="#bcd0ec"/>
+      <text x="36" y="88" font-family="sans-serif" font-size="13" fill="#1d4a86">vampjam</text>
+      <rect x="144" y="70" width="128" height="26" rx="13" fill="#e9f0fb" stroke="#bcd0ec"/>
+      <text x="158" y="88" font-family="sans-serif" font-size="13" fill="#1d4a86">repo_public</text>
+      <rect x="282" y="70" width="112" height="26" rx="13" fill="#faf7f1" stroke="#ddd6cb" stroke-dasharray="4 3"/>
+      <text x="300" y="88" font-family="sans-serif" font-size="13" fill="#8e8880">+ Add folder</text>
+      <rect x="22" y="116" width="518" height="98" rx="10" fill="#faf7f1" stroke="#e6e0d6"/>
+      <text x="38" y="150" font-family="sans-serif" font-size="14" fill="#a6a098">How can I help you today?</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================== C ============================== -->
+<section class="step">
+  <div class="ltr">C</div>
+  <h2>Hand the new thread everything this one knows.</h2>
+  <ol class="rows">
+    <li><span class="n">1</span><span class="t">Click the button below. Your clipboard then holds the whole handover.</span></li>
+    <li><span class="n">2</span><span class="t">Click inside the message box and press <b>&#8984;V</b>.</span></li>
+    <li><span class="n">3</span><span class="t">Press <b>Return</b> to send it.</span></li>
+    <li class="see"><span class="n"></span><span class="t">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6b6560" stroke-width="1.6">
+        <path d="M1.8 12s3.8-6.4 10.2-6.4S22.2 12 22.2 12s-3.8 6.4-10.2 6.4S1.8 12 1.8 12z"/>
+        <circle cx="12" cy="12" r="2.6"/></svg>
+      The new thread reads the handoff file, checks the open items, and comes back
+      asking in one line what is next.</span></li>
+  </ol>
+  <button class="cp big" data-src="paste_prompt">Copy the handover for vampjam_5</button>
+  <div class="pic">
+    <svg viewBox="0 0 560 200" role="img" aria-label="The message box with the pasted handover in it and the send arrow ringed">
+      <rect x="1" y="1" width="558" height="198" rx="12" fill="#ffffff" stroke="#d8d2c8"/>
+      <rect x="22" y="22" width="516" height="130" rx="10" fill="#faf7f1" stroke="#e6e0d6"/>
+      <text x="38" y="48" font-family="monospace" font-size="12" fill="#3a352f">vampjam_5 - you continue vampjam from vampjam_bazaar.</text>
+      <text x="38" y="70" font-family="monospace" font-size="12" fill="#6b6560">READ FIRST: ~/claude_cowork/vampjam/vampjam_handoff.md</text>
+      <text x="38" y="92" font-family="monospace" font-size="12" fill="#6b6560">Threads so far, newest first: ...</text>
+      <text x="38" y="114" font-family="monospace" font-size="12" fill="#6b6560">OPEN: prompt_log behind, vocal_strip held, Maricio ...</text>
+      <circle cx="508" cy="130" r="14" fill="#2f6fd0"/>
+      <path d="M502 130h12M509 125l5 5-5 5" stroke="#fff" stroke-width="2" fill="none"/>
+      <rect x="488" y="110" width="40" height="40" rx="14" fill="none" stroke="#2f6fd0" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="22" y="180" font-family="sans-serif" font-size="13" fill="#8e8880">Return sends it.</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================== D ============================== -->
+<section class="step">
+  <div class="ltr">D</div>
+  <h2>Name the new thread so the group and the hub show it.</h2>
+  <ol class="rows">
+    <li><span class="n">1</span><span class="t">In the sidebar, right-click the new task's row.</span></li>
+    <li><span class="n">2</span><span class="t">Click <b>Rename</b>.</span></li>
+    <li><span class="n">3</span><span class="t">Copy <button class="cp" data-text="vampjam_5">vampjam_5</button> into the name field, then press <b>Return</b>.</span></li>
+    <li class="see"><span class="n"></span><span class="t">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6b6560" stroke-width="1.6">
+        <path d="M1.8 12s3.8-6.4 10.2-6.4S22.2 12 22.2 12s-3.8 6.4-10.2 6.4S1.8 12 1.8 12z"/>
+        <circle cx="12" cy="12" r="2.6"/></svg>
+      The sidebar row reads <b>vampjam_5</b>.</span></li>
+  </ol>
+  <div class="pic">
+    <svg viewBox="0 0 560 200" role="img" aria-label="Sidebar row right-clicked, showing a Rename item in the menu">
+      <rect x="1" y="1" width="558" height="198" rx="12" fill="#ffffff" stroke="#d8d2c8"/>
+      <rect x="1" y="1" width="200" height="198" rx="12" fill="#faf7f1" stroke="#e6e0d6"/>
+      <rect x="18" y="26" width="164" height="26" rx="7" fill="#ece7de"/>
+      <text x="30" y="44" font-family="sans-serif" font-size="13" fill="#3a352f">Untitled task</text>
+      <rect x="14" y="22" width="172" height="34" rx="10" fill="none" stroke="#2f6fd0" stroke-width="2" stroke-dasharray="5 4"/>
+      <rect x="18" y="62" width="140" height="12" rx="4" fill="#efeae1"/>
+      <rect x="18" y="84" width="152" height="12" rx="4" fill="#efeae1"/>
+      <rect x="150" y="46" width="150" height="104" rx="9" fill="#ffffff" stroke="#d8d2c8"/>
+      <text x="166" y="72" font-family="sans-serif" font-size="13" fill="#3a352f">Rename</text>
+      <rect x="158" y="58" width="134" height="22" rx="7" fill="none" stroke="#2f6fd0" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="166" y="100" font-family="sans-serif" font-size="13" fill="#6b6560">Pin</text>
+      <text x="166" y="128" font-family="sans-serif" font-size="13" fill="#6b6560">Delete</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================== E ============================== -->
+<section class="step">
+  <div class="ltr">E</div>
+  <h2>Get the new thread's link onto your clipboard.</h2>
+  <ol class="rows">
+    <li><span class="n">1</span><span class="t">With <b>vampjam_5</b> open, click the <b>share</b> arrow at the top right of the thread.</span></li>
+    <li><span class="n">2</span><span class="t">Click <b>Copy link</b>.</span></li>
+    <li><span class="n">3</span><span class="t">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6b6560" stroke-width="1.6">
+        <path d="M12 3v10M7 8l5-5 5 5M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+      No share arrow? Open the thread in Chrome instead and copy the address from the bar.
+      It starts <b>claude.ai/cowork/cse_</b>.</span></li>
+    <li class="see"><span class="n"></span><span class="t">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6b6560" stroke-width="1.6">
+        <path d="M1.8 12s3.8-6.4 10.2-6.4S22.2 12 22.2 12s-3.8 6.4-10.2 6.4S1.8 12 1.8 12z"/>
+        <circle cx="12" cy="12" r="2.6"/></svg>
+      A small <b>Link copied</b> note appears.</span></li>
+  </ol>
+  <div class="pic">
+    <svg viewBox="0 0 560 190" role="img" aria-label="Thread header share arrow opened, with Copy link ringed">
+      <rect x="1" y="1" width="558" height="188" rx="12" fill="#ffffff" stroke="#d8d2c8"/>
+      <text x="22" y="34" font-family="sans-serif" font-size="15" fill="#3a352f" font-weight="700">vampjam_5</text>
+      <path d="M498 32v-14M492 24l6-6 6 6M490 36v6a3 3 0 003 3h12a3 3 0 003-3v-6" stroke="#4a453f" stroke-width="2" fill="none"/>
+      <rect x="480" y="10" width="42" height="40" rx="12" fill="none" stroke="#2f6fd0" stroke-width="2" stroke-dasharray="5 4"/>
+      <rect x="352" y="58" width="178" height="80" rx="9" fill="#ffffff" stroke="#d8d2c8"/>
+      <text x="370" y="84" font-family="sans-serif" font-size="13" fill="#3a352f">Copy link</text>
+      <rect x="362" y="70" width="158" height="22" rx="7" fill="none" stroke="#2f6fd0" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="370" y="112" font-family="sans-serif" font-size="13" fill="#6b6560">Share…</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================== F ============================== -->
+<section class="step">
+  <div class="ltr">F</div>
+  <h2>Stand this thread down, so only one thread owns vampjam.</h2>
+  <ol class="rows">
+    <li><span class="n">1</span><span class="t">Paste the link you just copied into the box below (<b>&#8984;V</b>).</span></li>
+    <li><span class="n">2</span><span class="t">Click the button under it. Your clipboard then holds the whole stand-down line, link already inside it.</span></li>
+    <li><span class="n">3</span><span class="t">Open
+      <a class="lnk" href="https://claude.ai/cowork/cse_01P4sM9objEudusztebJAfcu" target="_blank">vampjam_bazaar</a>
+      &mdash; this thread &mdash; press <b>&#8984;V</b> in its message box and <b>Return</b>.</span></li>
+    <li class="see"><span class="n"></span><span class="t">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6b6560" stroke-width="1.6">
+        <path d="M1.8 12s3.8-6.4 10.2-6.4S22.2 12 22.2 12s-3.8 6.4-10.2 6.4S1.8 12 1.8 12z"/>
+        <circle cx="12" cy="12" r="2.6"/></svg>
+      This thread writes its last log entry, puts vampjam_5 on the hub row, points the
+      pages' claude pill at it, and stops working on vampjam.</span></li>
+  </ol>
+  <input class="slot" id="new_link" type="text" placeholder="paste the vampjam_5 link here"
+         autocapitalize="off" autocorrect="off" spellcheck="false">
+  <button class="cp big" id="stand_cp">Copy the stand-down line</button>
+</section>
+
+<div class="foot">
+  <p>The pictures on this page are drawn, <b>not yet checked</b> against your screen &mdash;
+  the Claude app cannot be screenshotted from here. A screenshot from you fixes any of them.</p>
+  <p>If a screen says something other than what a step predicts, send me the sentence.</p>
+</div>
+
+</div>
+
+<pre class="hid" id="paste_prompt">vampjam_5 - you continue vampjam from vampjam_bazaar.
+
+READ FIRST: ~/claude_cowork/vampjam/vampjam_handoff.md - sections 0, 9 and 12 first.
+There is no claude.ai Project for vampjam; that file IS the handoff.
+Threads, newest first:
+  vampjam_bazaar  https://claude.ai/cowork/cse_01P4sM9objEudusztebJAfcu
+  vampjam 2       https://claude.ai/cowork/cse_01MDCMix3AG956ncJyT47KKx
+
+NOW: vampsf.com is live, 17 session pages. vampjam_bazaar shipped: per-session
+link-preview titles (meta_stub_build.js - run it after adding a session), the
+share-link ?p= fix, an anonymous play log riding the existing sync worker
+(visit_log.html), jam_about.html, jam_sms.html (password 8764), a Home row in
+the drawer. The Jan 9 2027 Bazaar Cafe jam is confirmed; the invite email went
+out to 53 people and the tracking sheet is restructured.
+
+OPEN, each with how to verify:
+- prompt_log is behind. repo_public/prompt_log/prompt_log_data.js, thread
+  "vampjam_bazaar - 2026-11-14", marker NEXT -> 47. Entries 47+ unwritten.
+  Verify in prompt_log.html against that chat.
+- vocal_strip held: Paul must say whose recording youtube.com/watch?v=QVeeq2FlYFE
+  is. His own, he sends the audio (demucs installs from PyPI). Commercial, declined.
+- Maricio is the one phone-only invitee not yet texted. Verify in jam_sms.html.
+- Sheet: 8 "email" marks with no address on file, left pending his word.
+- Not taken up: merge the two Waystone rows; rename 2026_11_14_soundunion.html
+  to the sound_union convention; artifact 41NvEB96PoVovuvqPVkp8x is stale.
+
+WHERE: https://vampsf.com/admin.html - jam_about.html - visit_log.html -
+jam_sms.html (8764) - vampjam_transfer.html
+sheet: docs.google.com/spreadsheets/d/1OJUx3xSqpD6_W_YQ9ubnlt6Z7sWOlRqRkTuf36vgAVM
+folders: ~/claude_cowork/vampjam and ~/claude_cowork/repo_public
+log: repo_public/prompt_log/prompt_log_data.js
+
+MOUNTS: ask for ~/claude_cowork/vampjam and ~/claude_cowork/repo_public with
+device_request_folder_access if they are missing.
+
+RULES: never git commit or push from the sandbox - write the codename to
+vampjam/vampjam_admin/commit_msg.txt and wait ~70s for the Mac robot. Keep the
+?v= asset pins on every page in step (drawer.js is v193). The skills load
+themselves; reply to Paul in his outline code block.
+
+FIRST MOVE: verify the OPEN items by a real check, write log entry 47 with this
+thread's url, then ask Paul in one line what is next.</pre>
+
+<script>
+(function () {
+  function flash(b, word) {
+    var old = b.textContent;
+    b.textContent = '✓ Copied ' + word;
+    b.classList.add('done');
+    setTimeout(function () { b.textContent = old; b.classList.remove('done'); }, 1800);
+  }
+  function put(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    var t = document.createElement('textarea');
+    t.value = text; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(t);
+    return Promise.resolve();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('button.cp[data-text],button.cp[data-src]'), function (b) {
+    b.addEventListener('click', function () {
+      var src = b.getAttribute('data-src');
+      var text = src ? (document.getElementById(src).textContent || '') : (b.getAttribute('data-text') || '');
+      put(text).then(function () { flash(b, src ? 'the handover' : '"' + text + '"'); });
+    });
+  });
+  var slot = document.getElementById('new_link'), sb = document.getElementById('stand_cp');
+  sb.addEventListener('click', function () {
+    var url = (slot.value || '').trim();
+    if (!url) { slot.focus(); flash(sb, '— paste the link first'); return; }
+    var line = 'vampjam_bazaar - stand down; vampjam_5 owns vampjam from here: ' + url;
+    put(line).then(function () { flash(sb, 'the stand-down line'); });
+  });
+})();
+
+// self_fresh — the page watches its own file and reloads when a new build is out.
+(function () {
+  var mine = (document.getElementById('build').textContent || '').trim();
+  function check() {
+    fetch(location.pathname + '?live=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) {
+        var m = /id="build"[^>]*>([^<]*)</.exec(t);
+        if (m && m[1].trim() && m[1].trim() !== mine) location.reload();
+      }).catch(function () {});
+  }
+  setInterval(check, 15000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+})();
+</script>
+</body>
+</html>
