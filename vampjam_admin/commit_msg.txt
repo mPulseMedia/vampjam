@@ -1,1 +1,1 @@
-code_gate
+auto_commit

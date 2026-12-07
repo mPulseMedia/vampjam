@@ -5,6 +5,17 @@ top to bottom, then open `vampjam_proj.html` (the live runbook) for the current 
 
 ---
 
+## 0. Threads (newest first)
+
+| thread | url | span |
+|---|---|---|
+| **vampjam_5** | (paste when started) | from 2026-12-07 |
+| vampjam_bazaar (was vampjam_4) | https://claude.ai/cowork/cse_01P4sM9objEudusztebJAfcu | 2026-11-14 → 2026-12-07 |
+| vampjam 2 | https://claude.ai/cowork/cse_01MDCMix3AG956ncJyT47KKx | earlier |
+
+Aliases of this project's threads: vampjam_4 = vampjam_bazaar (renamed mid-thread).
+
+---
 ## 1. What vampjam is
 
 A web app for tagging moments ("highlights") in long jam-session audio recordings and
@@ -47,16 +58,18 @@ still point at GitHub-release URLs; those are being migrated to R2.)
 
 - **Codenames:** `snake_case`, 1–4 terms, base form (no plurals/-ing). Reuse existing roots.
   Applies to file names, page titles, function/var/id/class names, commit messages, prompt names.
-- **Prompt log:** EVERY prompt gets one entry in `prompt_log/prompt_log_lab_data.js`, then
-  `cp` it to `prompt_log_data.js`. Structure: `window.prompt_log_data = [ thread ]`, thread =
-  `{thread, expanded, entries:[…]}`, entry = `{id:"NN codename", expanded, nodes:[{text,children}]}`.
-  Newest entry on top; only the newest `expanded:true`, collapse the rest. Entry body:
-  `prompt_restate` (outline), `verbatim` (exact user words), `result_*`, `codename_list`.
-  Numbering is per-thread, zero-padded; current thread `vampjam_pickup — 2026-06-16`, at entry ~72.
-- **Commits:** commit each prompt with the codename as the message. **The sandbox cannot push**
-  (git can't unlink `.git` objects / create `index.lock` in the mount, and has no SSH creds).
-  Commits still land locally; the user pushes (`cd ~/claude_cowork/vampjam && git push origin main`)
-  or a launchd auto-pusher on the Mac picks them up. Always give the push command when 1+ ahead.
+- **Prompt log:** EVERY prompt gets one entry in the unified store
+  `repo_public/prompt_log/prompt_log_data.js` (viewer `prompt_log.html`). Thread
+  `vampjam_bazaar — 2026-11-14`; the `NEXT → NN` marker at the top of the thread reserves the
+  next number so two threads never claim one. Oldest entry at the top, newest appended at the
+  bottom; only the newest entry open. Entry body: the restate outline, `verbatim` (his exact
+  words), and `<codename>_response` carrying the chat url. See skill_prompt_log.
+- **Commits — never `git commit` or `git push` from the sandbox.** A launchd robot on the Mac
+  (`auto_push_vampjam.sh`, WatchPaths, 15 s debounce) commits and pushes on its own. To set the
+  message, write the codename to `vampjam/vampjam_admin/commit_msg.txt` (one line, overwrite)
+  and wait ~70 s. repo_public has its own robot reading `repo_public/lab_admin/commit_msg.txt`.
+- **asset_pin:** every HTML page must agree on the `?v=` for `drawer.js`, `sessions.js` and
+  `site.css`. Bump all pages together or the drawer goes stale. `drawer.js` is at **v193**.
 - **Direct feedback (`feedback_direct`):** lead with the outcome; say "not done" plainly, never
   soften a failure as "a snag"; flag status mismatches up front; say "I can't see X" when a file
   isn't connected instead of guessing.
@@ -119,8 +132,9 @@ lives on **Admin** only (`#theme_switch_mount`); the theme applies site-wide via
 
 ---
 
-## 6. Sessions (current manifest — `sessions.js`)
+## 6. Sessions (manifest — `sessions.js`)
 
+**The table below is stale — read `sessions.js` for the truth (14 entries as of 2026-12-07).**
 Oldest→newest. `dur` seconds, `count` = highlights. Durations were probed via the browser player.
 
 | page | name | date | dur | count | audio host |
@@ -179,21 +193,65 @@ Sections now: **1 record_live**, **2 audio_home**, **3 interface** (done), **4 r
 
 ---
 
-## 9. Current state / open work
+## 9. Current state / open work (as of 2026-12-07, end of vampjam_bazaar)
 
-- **1 record_live:** `deploy_worker` **#next** (user) → `wire_admin`, `test_record`, `push` #do.
-- **2 audio_home:** `bazaar_01_17` + `audit_audio` #done; `move_to_r2` (drag the 5 release-hosted
-  files into the bucket, then Claude repoints their json) + `verify_ios` #do.
-- **3 interface:** ALL done — list order (newest bottom), row format (Name — Date + dur + count),
-  durations, index→latest, new-recording row.
-- **4 rebrand:** `wordmark_name` #ready (change "vamp jam" → "vamp SF" text on every page);
-  `domain_vsf` — register domain, add repo `CNAME`, Pages custom domain + DNS (GitHub Pages apex
-  A records `185.199.108.153 / .109 / .110 / .111`), update `<title>`s.
-- **#ready (Claude, on request):** `session_autocreate`, `wordmark_name`, the `CNAME` + reference
-  updates for the domain.
+**Pages now live** (all on `https://vampsf.com/`): 17 session pages, `index.html`,
+`session.html`, `admin.html`, `jam_about.html`, `jam_sms.html`, `visit_log.html`,
+`favorites.html`, `record.html`, `signin.html`, `404.html`, `vampjam_proj.html`.
+
+Built in the vampjam_bazaar thread, all live and verified:
+
+- **meta_name_share** — `meta_stub_build.js` writes one tiny `<id>.html` per session carrying
+  the session's `<title>` + og: tags, then redirects to `session.html?p=<id>`, so a texted link
+  previews with the session name. **Run `node meta_stub_build.js` after adding any session.**
+  `404.html` forwards any `<id>.html` that has no stub.
+- **share_here** — `drawer.js` share buttons now keep `?p=<id>` (they used to copy the bare
+  pathname and land people on no recording).
+- **play_log** — anonymous per-browser play log. `drawer.js` writes `playlog_<visitid>.json`
+  through the existing **sync worker** (no new Cloudflare setup). Read it at
+  `https://vampsf.com/visit_log.html` (linked only from Admin, `noindex`): plays-per-day line
+  chart + per-recording 30-day sparklines.
+- **jam_about** — `https://vampsf.com/jam_about.html`, homepage-looking page explaining a vamp
+  jam, one tagline ("Someone starts vamping, and we take off from there."), the 7-node SVG mark,
+  and every recording linked. Linked only from Admin.
+- **jam_sms** — `https://vampsf.com/jam_sms.html`, build 3 · code_gate. One row per person,
+  first name folded into the message, tap to open Messages prefilled, "Copy the picture" for the
+  flyer (an `sms:` link cannot carry an image). **Password 8764** (`vampjam_sms_ok` in
+  localStorage). Ticks persist in `vampjam_sms_sent`.
+- **home_row** — Home row in the drawer under Admin; `index.html?home=1` shows the list instead
+  of redirecting.
+
+**Open items** (each with how to verify):
+
+1. **prompt_log behind** — `repo_public/prompt_log/prompt_log_data.js`, thread
+   `vampjam_bazaar — 2026-11-14`, marker `NEXT → 47`. Entries 01–46 are written; the chat
+   receipts from `meta_name_share` through `vocal_strip` (about 13 prompts) are not.
+   Verify: open `prompt_log.html` and compare the last entry to this chat.
+2. **vocal_strip** — Paul asked to strip the singing from
+   `https://www.youtube.com/watch?v=QVeeq2FlYFE`. Held: need to know whose recording it is.
+   If it is his, he sends the audio file; `demucs` installs from PyPI in the sandbox (no torch
+   preinstalled, so allow a few minutes). If it is commercial, declined.
+   Verify: ask him one line.
+3. **Maricio** — the only person with a phone and no email who has not been texted.
+   Verify: `jam_sms.html`, his row unticked.
+4. **Eight "email" marks with no address** — in past jam blocks on the sheet. He said
+   "3c = sent an sms, probably or talked with them". Left as-is pending his word.
+5. **manners column removed** — during the sheet restructure the `manners` column was replaced
+   by `replied`. Flagged in case he was using the old name.
+6. **Standing offers not taken up** — merge the two Waystone session rows; rename
+   `2026_11_14_soundunion.html` to the `sound_union` convention; the published Artifact
+   `claude.ai/artifact/41NvEB96PoVovuvqPVkp8x` is a stale six-step version.
+
+**Bazaar Open Jam — Jan 9, 2027, 3:00–6:30, Bazaar Cafe, 5927 California St., SF.**
+Josh confirmed. The invite email went out (Paul sent it himself; 53-address Bcc). Flyer drawing
+`1lDaTbnbb2vx-r4CtAYHSI_7Tc8iJDWHiqlwnzaAKMEQ` is updated; the exported card is
+`vampjam/jam_2027_01_09.png` in the repo. Tracking sheet:
+`https://docs.google.com/spreadsheets/d/1OJUx3xSqpD6_W_YQ9ubnlt6Z7sWOlRqRkTuf36vgAVM/edit`
+— 70 people, six 4-column jam blocks, summary columns D–J (attended / replied / no-show / yes /
+no / Never attended / plays), totals in row 2, basic filter anchored at row 3 so the totals row
+never sorts, no merged cells.
 
 ---
-
 ## 10. Gotchas
 
 - **Push:** sandbox git can't push; commit locally and hand the user the push command. Stale
@@ -219,3 +277,31 @@ Sections now: **1 record_live**, **2 audio_home**, **3 interface** (done), **4 r
    `#…` zoom link. Use `#ready`/`#do` to split your work from his.
 4. Respect his stylistic decisions (hidden tags, light code blocks, newest-at-bottom, gutters,
    card look) — they were hard-won; keep them and evolve nodes in place.
+
+---
+
+## 12. Mounts, mechanisms, and how to switch each off
+
+**Mounts the new thread must ask for** (`device_request_folder_access` if missing):
+
+- `~/claude_cowork/vampjam` — the site and its repo. Required.
+- `~/claude_cowork/repo_public` — the hub page and the prompt log. Required.
+- `~/claude_cowork/pauldrive_kit`, `~/claude_cowork/lab_repo` — only if a page needs the kit.
+
+**Running mechanisms:**
+
+| mechanism | what it does | switch off |
+|---|---|---|
+| `auto_push_vampjam.sh` (launchd, WatchPaths) | commits + pushes vampjam every ~15 s of quiet, message from `vampjam_admin/commit_msg.txt` | `launchctl bootout` its agent in `~/Library/LaunchAgents` |
+| repo_public auto-push robot | same for repo_public, message from `lab_admin/commit_msg.txt` | same |
+| `vampjam-sync` Worker | writes `<name>.json` and `playlog_*.json` into the repo with a PAT; origin-gated | Cloudflare dashboard → Workers → delete or disable |
+| `vampjam-upload` Worker | R2 upload endpoint, binding `BUCKET` → `vampjam-audio` | same |
+| `vampjam-auth` Worker | phone sign-in, read-only | same |
+| page self-reload | `jam_about.html` and `vampjam_proj.html` poll their build sidecar and reload | remove the poll block |
+| Chrome tab group | this project's group, per skill_tab_manage; order: admin, this chat, jam_about, visit_log, invites sheet | close the group |
+
+**Sandbox limits worth knowing:** the sandbox has no network to `vampsf.com`,
+`youtube.com` or `*.workers.dev` (egress proxy 403). `device_bash` has no network at all.
+To check a live page, use Claude in Chrome. GitHub Pages lags 1–2 minutes after a push.
+Gmail file-reference attachments cap at 25 total addresses, so a big Bcc goes in through the
+Chrome compose UI, not `create_draft`.
